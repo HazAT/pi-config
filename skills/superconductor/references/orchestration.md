@@ -27,7 +27,7 @@ sc agents list --worktree "$PWD" --output json
 sc chat providers --json
 ```
 
-Use provider keys from capability output. Use model ids from `sc chat providers --json`. Check these capability fields:
+Use SC provider keys from capability output. For Pi sessions, copy the exact fully qualified model ID from the enabled `pi` provider in `sc chat providers --json`. Keep the outer model provider (for example `openrouter/anthropic/claude-sonnet-4.6`); `anthropic/claude-sonnet-4-6` is a different direct-provider model and may use subscription credentials. Check these capability fields:
 
 - `team_runs`
 - `layout_orchestration.run`, `send`, `stop`, `state`, `read`, `move`
@@ -59,6 +59,7 @@ sc layout run tabs \
 sc layout run tabs \
   --provider pi \
   --ui terminal \
+  --model openrouter/anthropic/claude-sonnet-4.6 \
   --label worker \
   --prompt 'Perform the requested task.' \
   --worktree "$PWD" \
@@ -77,7 +78,8 @@ prompt_file="$(mktemp)"
 trap 'rm -f "$prompt_file"' EXIT
 jq -cn --arg label "$label" --arg message "$PROMPT_TEXT" \
   '{label: $label, initial_message: $message}' >"$prompt_file"
-sc layout run tabs --provider pi --ui terminal --from-file "$prompt_file" \
+sc layout run tabs --provider pi --ui terminal \
+  --model openrouter/anthropic/claude-sonnet-4.6 --from-file "$prompt_file" \
   --worktree "$PWD" --active keep --output json
 rm -f "$prompt_file"
 trap - EXIT

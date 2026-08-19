@@ -37,7 +37,7 @@ sc agents list --worktree "$PWD" --output json
 sc chat providers --json
 ```
 
-Verify the launch shape, provider, UI mode, model, reasoning level, and structured-read support before specifying them. If unavailable, report the exact limitation instead of silently substituting another mechanism.
+Verify the launch shape, SC provider, UI mode, model provider, model, reasoning level, and structured-read support before specifying them. If unavailable, report the exact limitation instead of silently substituting another mechanism. For Pi launches, `--provider pi` selects the SC runtime; `--model` must still be the fully qualified Pi model reference from `sc chat providers --json` (for example `openrouter/anthropic/claude-sonnet-4.6`, not `anthropic/claude-sonnet-4-6`). Never strip the outer model provider because doing so can switch authentication backends.
 
 Read [references/orchestration.md](references/orchestration.md) before launching or controlling sessions. Read [references/worktrees-and-reviews.md](references/worktrees-and-reviews.md) before requested worktree or review-thread operations.
 
@@ -48,6 +48,7 @@ Delegated Pi sessions default to terminal mode. Long prompts should use a tempor
 ```bash
 sc layout run tabs \
   --provider pi --ui terminal \
+  --model openrouter/anthropic/claude-sonnet-4.6 \
   --label worker-TODO-001 \
   --prompt 'Complete prompt with task and absolute handover paths.' \
   --worktree "$PWD" --active keep --output json

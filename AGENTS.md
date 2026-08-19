@@ -192,7 +192,7 @@ Read `~/.pi/agent/skills/superconductor/SKILL.md` before SC work and run the app
 - worktrees or branches: `sc instructions worktree`
 - review threads: `sc instructions review`
 
-Use raw `sc` commands for workflow delegation. Treat launch and idle as runtime state only: wait, read the same stable target, check target/provider errors, and independently verify reported work. Source-writing workers in one checkout run sequentially; each reads the worker and commit skills, makes one focused verified commit, reports its SHA, and never pushes. Read-only team roles report through their SC team context and never edit handover files.
+Use raw `sc` commands for workflow delegation. For Pi launches, distinguish the SC runtime provider (`--provider pi`) from the fully qualified Pi model provider in `--model`; preserve the exact model reference returned by `sc chat providers --json` (for example `openrouter/anthropic/claude-sonnet-4.6`) so routed models cannot silently use direct-provider subscription auth. Treat launch and idle as runtime state only: wait, read the same stable target, check target/provider errors, and independently verify reported work. Source-writing workers in one checkout run sequentially; each reads the worker and commit skills, makes one focused verified commit, reports its SHA, and never pushes. Read-only team roles report through their SC team context and never edit handover files.
 
 Explicit human intent is required for managed worktree creation/deletion, target-branch changes, force termination, destructive cleanup, closing or rearranging existing sessions, and unrelated review-thread mutations. Keep the simple workflow free of worktree automation, shipping, push, PR, merge, and cleanup behavior.
 
